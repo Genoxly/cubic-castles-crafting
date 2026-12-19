@@ -48,6 +48,7 @@ body.cookie-open .coffee-dock{position:static;justify-content:flex-end;padding:.
   const decline = document.getElementById("visit-decline");
   const feedback = document.getElementById("visit-cookie-status");
   let pending = false;
+  let dismissing = false;
   let requestNumber = 0;
   function choice() {
     try { return document.cookie.match(/(?:^|;\s*)cc_visit_choice=(counted|off-counted|off)(?:;|$)/)?.[1] || ""; }
@@ -85,7 +86,31 @@ body.cookie-open .coffee-dock{position:static;justify-content:flex-end;padding:.
     settings.setAttribute("aria-expanded", String(show));
     if (restoreFocus) settings.focus({preventScroll:true});
   }
+  async function dismissAfterAllow() {
+    if (dismissing) return;
+    dismissing = true;
+    details.inert = true;
+    let motion;
+    try {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && details.animate) {
+        const height = details.getBoundingClientRect().height;
+        motion = details.animate(
+          [{maxHeight: height + "px", opacity: 1}, {maxHeight: "0px", paddingBlock: "0px", borderTopWidth: "0px", opacity: 0}],
+          {duration: 560, easing: "cubic-bezier(.35,0,.2,1)", fill: "forwards"}
+        );
+        await motion.finished;
+      }
+    } catch {
+      // The choice is saved even if browser animation is unavailable.
+    } finally {
+      showBanner(false, true);
+      motion?.cancel();
+      details.inert = false;
+      dismissing = false;
+    }
+  }
   settings.addEventListener("click", () => {
+    if (dismissing) return;
     showBanner(details.hidden);
     if (!details.hidden) (allow.disabled ? decline : allow).focus({preventScroll:true});
   });
@@ -112,9 +137,10 @@ body.cookie-open .coffee-dock{position:static;justify-content:flex-end;padding:.
     } catch { result = "Couldn’t save your choice. You can try again."; }
     pending = false;
     render(result);
-    if (!result) showBanner(false, true);
+    if (!result) await dismissAfterAllow();
   });
   decline.addEventListener("click", () => {
+    if (dismissing) return;
     const saved = setChoice(choice() === "counted" ? "off-counted" : "off");
     render(saved ? "" : "Cookies are blocked, so your visit won’t be counted.");
     showBanner(false, true);

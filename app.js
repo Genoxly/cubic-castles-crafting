@@ -12,3 +12,21 @@ out.replaceChildren();status.textContent=matches.length?matches.length+' '+(matc
 for(const r of matches.slice(0,count)){const card=document.createElement('article');card.className='card';const h=document.createElement('h3');r.outputs.forEach(([name,qty],i)=>{if(i)h.append(' + ');if(qty!==1)h.append(qty+' × ');h.append(nameButton(name))});const m=document.createElement('div');m.className='meta';m.textContent=r.category;card.append(h,m);if(r.ingredients.length)line(card,'Ingredients',r.ingredients);else{const hidden=document.createElement('p');hidden.textContent='Ingredients not disclosed in the published index.';card.append(hidden)}line(card,'Tool',r.tools);out.append(card)}
 }
 q.addEventListener('input',()=>{count=36;exact=false;render()});cat.addEventListener('change',()=>{count=36;render()});more.addEventListener('click',()=>{count+=36;render()});document.querySelectorAll('[data-lookup]').forEach(b=>b.addEventListener('click',()=>find(b.dataset.lookup)));render();
+
+
+;(() => {
+  const widget = document.getElementById('coffee-widget');
+  const close = document.getElementById('coffee-close');
+  if (!widget || !close) return;
+  const minimize = () => {
+    widget.open = false;
+    widget.querySelector('summary').focus();
+  };
+  close.addEventListener('click', minimize);
+  widget.addEventListener('keydown', e => {
+    if (widget.open && e.key === 'Escape') {
+      e.preventDefault();
+      minimize();
+    }
+  });
+})();

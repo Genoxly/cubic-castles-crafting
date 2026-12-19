@@ -3,3 +3,18 @@
 .update{max-width:52rem;padding:1rem;border:1px solid var(--line);border-radius:.75rem;background:var(--panel)}.update time{color:var(--gold);font-size:.9rem}.update p{margin:.35rem 0 0}
 
 .support-button{display:inline-block;margin:.25rem .45rem .25rem 0;padding:.55rem .85rem;border-radius:.55rem;background:var(--a);color:var(--base);font-weight:700;text-decoration:none}.support-button:hover{text-decoration:underline}
+
+/* The support dock has its own space. On wide screens it fits in the right gutter. */
+body{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.handbook-page{min-height:0;overflow:auto;scroll-behavior:smooth}
+.coffee-dock{padding:.35rem max(.65rem,env(safe-area-inset-right)) max(.35rem,env(safe-area-inset-bottom)) .65rem;display:flex;justify-content:flex-end;background:var(--base);border-top:1px solid var(--line)}
+.coffee-widget{max-width:min(100%,22rem);text-align:left}
+.coffee-trigger{display:block;list-style:none;width:max-content;max-width:100%;margin-left:auto;cursor:pointer;border:1px solid var(--line);border-radius:2rem;padding:.48rem .8rem;background:var(--panel);color:var(--gold);font-size:.9rem;font-weight:650}
+.coffee-trigger::-webkit-details-marker{display:none}
+.coffee-panel{margin:.4rem 0 0;padding:.7rem .8rem;max-height:36vh;max-height:36dvh;overflow:auto;border:1px solid var(--line);border-radius:.7rem;background:var(--panel)}
+.coffee-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.coffee-heading h2{margin:0;font-size:1.04rem}
+.coffee-heading button{padding:0 .44rem;font-size:1.25rem;line-height:1.25;flex:none}
+.coffee-panel p{margin:.35rem 0 .45rem;font-size:.93rem}
+@media(min-width:104rem){body{display:block;height:auto}.handbook-page{overflow:visible}.coffee-dock{position:fixed;right:.75rem;bottom:.75rem;padding:0;background:transparent;border:0;z-index:2}.coffee-widget{max-width:15rem}}
+@media(prefers-reduced-motion:reduce){html,.handbook-page{scroll-behavior:auto}}
